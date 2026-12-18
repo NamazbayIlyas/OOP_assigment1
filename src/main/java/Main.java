@@ -1,25 +1,23 @@
-
-
 public class Main {
     public static void main(String[] args) {
+        LockerRoom room = new LockerRoom(6);
 
-        Locker[] lockers = {
-                new Locker(1,10),
-                new Locker(2,20),
-                new Locker(3,20),
-                new Locker(4,30),
-                new Locker(5,50),
-                new Locker(6,80)
-        };
+        room.addLocker(10);
+        room.addLocker(20);
+        room.addLocker(20);
+        room.addLocker(30);
+        room.addLocker(50);
+        room.addLocker(80);
 
-        for (int i = 0; i < lockers.length; i++) {
-            if (lockers[i].getSize() >= 1 &&  lockers[i].getSize() <= 100) {
-                System.out.println("Locker " + lockers[i].getNumber() + " (" + lockers[i].getSize() + " l): free");
-            }
+        room.put(new Student("Aliya", 15));
+        room.put(new Student("Dias", 25));
+        room.put(new Student("Timur", 90));
+        room.put(new Student("Aliya", 5));
+        room.put(new Student("Erlan", 120));
 
-        }
+        room.take("Aliya");
+        room.take("Bob");
 
-
-
+        room.status();
     }
 }
